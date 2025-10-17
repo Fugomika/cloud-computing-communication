@@ -1,0 +1,27 @@
+services:
+  rpc-server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: rpc-prime-server
+    ports:
+      - "8080:8080"
+    networks:
+      - rpc-network
+    restart: unless-stopped
+
+  rpc-client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: rpc-prime-client
+    environment:
+      - SERVER_ADDR=rpc-server:8080
+    depends_on:
+      - rpc-server
+    networks:
+      - rpc-network
+
+networks:
+  rpc-network:
+    driver: bridge
