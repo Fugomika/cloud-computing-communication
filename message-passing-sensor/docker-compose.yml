@@ -1,0 +1,16 @@
+services:
+  publisher:
+    build: ./publisher
+    container_name: sensor-publisher
+    networks:
+      - sensor-net
+
+  subscriber:
+    build: ./subscriber
+    container_name: sensor-subscriber
+    networks:
+      - sensor-net
+
+networks:
+  sensor-net:
+    driver: bridge
